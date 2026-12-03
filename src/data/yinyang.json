@@ -394,5 +394,9 @@
  "2026-12-02": {
   "n": 30,
   "clues": "............B..............................BBBBB.B.BBBBB......W.W.W.W.W.......B.B......B.....B.....B.B.B.BB....BB..B.....B...B.......W....B.....B..B.......W.B..W.WWW.BB.BBBBB.B.....B.W..W.BBBBBBBB..W.WWWWW.......B.W.W.W.W.WWWWW....B.B..W.W...BW..W..W.W.BBBBB.B..B..B.B....BW.W.W.W.B..............B.....BW..W......BBBBBBBBB.BB..B....BW.W.W.WB.B.........B.....B...BW..W..WB...BBBBBBB..BBB......BW.W..WWB..BW.............B...BW..W..WBW..BBBB.BB..BBBBB....B..B..BWB..B..B.B...B.........BWB..W.WB.B.......B.B.B.B.B...B..B...WB..B...B.B.B...B....B.........B.B.BB..B..B.B...B...B......WBB..B..........BB.........B....BB..B.B.B.B..B...B...BW...BW.B...B.B.B...B...B.......B..BWB..B.B.B..B.B...B.......W..B.WB..B...B.B...B...B.B..............BB.B..B.B.B.B.B.B....W..W.B..B...B.B.............B.W..B..BB..B.B..B.BBBBBBBB...B...B.B..B.B..B.B.B............W......B...B......BBBBBBBB................................"
+ },
+ "2026-12-03": {
+  "n": 30,
+  "clues": "W.B............................B...B...W.B.B....B...W....B....B.WB..........W.B.BW.BWW.B...B.....W..W..B...B...W....B.....B....WW.W.W......B...W...B...W.BW.W...W.....W..B..W..B.........W..BW...W.WBB.....B..W.W...W.W.....W....W.....WB.B..W....W..W.B..W.W..WW.WB..B..W.BB....W.....W....BW........W.........W.W...W.W...W.B.B.B.B.B.B..B.W..W.W.W....W.B..B.W....B......W.W.W.W..W.W....BW...W......B....W..WB.W..W.W.B.WW....B...B.W...W.WBB.W.BBBB.W..B.B....W.WW.....W...W..........B.B.......WBWB.W.WBWBWB.B...W..........W...W.W..W..B..B.B..B.B.....W.W..W..W.W..W..B..B...B..B...W...B....W.....W.B.B.W........W.W...WBW...B.....B.B.W.BBB..W.W.....W...WWWWW.....B..........B......W......B.BBB.BBBBB..WW..BBW.......W.....B............B...B.B.WW...B.W.W.W..BBB..W..W.W....W....B...W............WB..W.....W....B..W....BBB...B...W.W...W..W.W.B...W.W........W.W...B.........BB.....B.......................B........"
  }
 }
