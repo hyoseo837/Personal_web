@@ -1,0 +1,197 @@
+/* Styles for /games/calendar. Global, not scoped: the pieces and the drag
+   ghost are built at runtime and never get Astro's scoping attribute, and the
+   ghost lives on <body>, outside #calendar. The cal- prefix keeps it contained. */
+
+/* The board is a wooden object, so its palette is fixed in both themes — the
+   same reasoning as the solitaire table. */
+#calendar,
+.cal-ghost {
+  --frame: #b07f4a;
+  --frame-edge: #7a5430;
+  --well: #ead8b4;
+  --engrave: #5e4024;
+  --seam: rgba(94, 64, 36, 0.28);
+  --piece-edge: #3a2615;
+}
+
+#calendar { container-type: inline-size; }
+
+.cal-stage {
+  /* One board cell. cqi follows #calendar's width, not the viewport, so the
+     board fits whatever column the Sheet gives it. */
+  --bc: clamp(30px, calc(100cqi / 7.6), 60px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-top: 1rem;
+}
+
+/* ---- Board ---- */
+.cal-board {
+  --cell: var(--bc);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, var(--cell));
+  grid-auto-rows: var(--cell);
+  padding: calc(var(--cell) * 0.18);
+  background: var(--frame);
+  border: 1px solid var(--frame-edge);
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s;
+  user-select: none;
+}
+.cal-board[data-won] { outline-color: var(--color-chrome); }
+
+.cal-cell {
+  display: grid;
+  place-items: center;
+  background: var(--well);
+  box-shadow: inset 0 0 0 0.5px var(--seam);
+  color: var(--engrave);
+  font-family: var(--font-mono);
+  font-size: calc(var(--cell) * 0.24);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.cal-cell[data-target] {
+  color: var(--color-vermilion);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 2px var(--color-vermilion);
+}
+
+/* Placed pieces sit on a layer exactly over the 7×7 cells, so a piece at
+   row r, col c is just left/top = c, r cells. */
+.cal-layer {
+  position: absolute;
+  inset: calc(var(--cell) * 0.18);
+  pointer-events: none;
+}
+.cal-layer .cal-piece { position: absolute; }
+
+/* ---- Tray ---- */
+.cal-tray {
+  --cell: calc(var(--bc) * 0.38);
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 0.5rem;
+}
+/* Every orientation of every piece fits in 4×4, so a slot never resizes
+   when the piece inside it turns. */
+.cal-slot {
+  width: calc(var(--cell) * 4.4);
+  height: calc(var(--cell) * 4.4);
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-rule);
+}
+
+/* ---- Pieces ---- */
+/* The button is only a focus target; hits land on the cell rects, so the
+   empty corners of a U or V never steal a press meant for a neighbour. */
+.cal-piece {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: none;
+  touch-action: none;
+  outline: none;
+}
+.cal-piece svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cal-piece rect { pointer-events: auto; cursor: grab; fill: var(--tone); }
+.cal-piece path {
+  fill: none;
+  stroke: var(--piece-edge);
+  stroke-width: 1.5px;
+  stroke-linecap: square;
+  vector-effect: non-scaling-stroke;
+}
+.cal-piece[data-sel] path,
+.cal-piece:focus-visible path { stroke: var(--color-chrome); stroke-width: 3px; }
+
+.cal-piece[data-p="0"] { --tone: #9a6534; }
+.cal-piece[data-p="1"] { --tone: #b47a43; }
+.cal-piece[data-p="2"] { --tone: #8a5a2e; }
+.cal-piece[data-p="3"] { --tone: #c08a52; }
+.cal-piece[data-p="4"] { --tone: #a26d3b; }
+.cal-piece[data-p="5"] { --tone: #7f522b; }
+.cal-piece[data-p="6"] { --tone: #b98448; }
+.cal-piece[data-p="7"] { --tone: #93602f; }
+
+/* The ghost follows the pointer by transform only: no layout, just compositing. */
+.cal-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  will-change: transform;
+  filter: drop-shadow(0 6px 8px rgba(23, 21, 28, 0.35));
+}
+.cal-ghost,
+.cal-ghost * { pointer-events: none !important; }
+.cal-ghost rect { cursor: grabbing; }
+.cal-ghost[data-snap] { filter: drop-shadow(0 2px 3px rgba(23, 21, 28, 0.3)); }
+
+/* ---- Head and bar ---- */
+.cal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.cal-date-label { display: flex; align-items: baseline; gap: 0.75rem; color: var(--color-ink-dim); }
+.cal-date {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  background: var(--color-plate);
+  border: 1px solid var(--color-rule-strong);
+  padding: 0.3rem 0.5rem;
+}
+.cal-status { color: var(--color-ink-muted); }
+
+.cal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--color-rule);
+  padding-bottom: 0.75rem;
+}
+.cal-action {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule-strong);
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.cal-action:hover:not(:disabled) { background: var(--color-ink); color: var(--color-ground); }
+.cal-action:disabled { cursor: default; opacity: 0.4; }
+
+/* ---- Instructions ---- */
+.cal-help { margin-top: 2.5rem; border-top: 1px solid var(--color-rule); padding-top: 1rem; }
+.cal-help summary { cursor: pointer; color: var(--color-ink-dim); }
+.cal-help summary:hover { color: var(--color-ink); }
+.cal-help-body {
+  max-width: 60ch;
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+}
+.cal-help-body ul { margin: 0.75rem 0; padding-left: 1.1rem; list-style: square; }
+.cal-help-body li { margin: 0.4rem 0; }
+.cal-help-body strong { color: var(--color-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-board,
+  .cal-action { transition: none; }
+}

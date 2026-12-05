@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "tsx src/scripts/check-data.ts && tsx src/scripts/check-solitaire.ts && tsx src/scripts/check-yinyang.ts",
+    "test": "tsx src/scripts/check-data.ts && tsx src/scripts/check-solitaire.ts && tsx src/scripts/check-yinyang.ts && tsx src/scripts/check-calendar.ts",
     "encode-demo": "./encode-demo.sh",
     "fetch:yinyang": "tsx src/scripts/fetch-yinyang.ts"
   },

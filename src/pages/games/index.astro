@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Sheet from '../../components/Sheet.astro';
-import { Spade, Grid3x3, NotebookPen } from 'lucide-astro';
+import { Spade, Grid3x3, NotebookPen, CalendarDays } from 'lucide-astro';
 
 // Two games is not a collection worth a data file yet. Extract to src/data/
 // when a third one turns up.
@@ -23,6 +23,14 @@ const games = [
     apparatus: 'Daily · 30 × 30',
   },
   {
+    href: '/games/calendar',
+    title: 'Calendar',
+    icon: CalendarDays,
+    blurb:
+      "Eight wooden pieces, one board of months and days. Fit them all so only today's month and date are left showing. Every day of the year can be done, and the page will show you one way if you're stuck.",
+    apparatus: 'Pieces · 8',
+  },
+  {
     href: 'https://notebook-war.hyoseo.dev',
     title: 'Notebook War',
     icon: NotebookPen,
@@ -35,11 +43,11 @@ const games = [
 ---
 <BaseLayout
   title="Games"
-  description="Three small games to waste time on: a rebuild of SHENZHEN I/O's solitaire, Yin-Yang, a connectivity puzzle with a unique solution, and Notebook War, the school-notebook tank game."
+  description="Four small games to waste time on: a rebuild of SHENZHEN I/O's solitaire, Yin-Yang, a connectivity puzzle with a unique solution, Calendar, a tiling puzzle for today's date, and Notebook War, the school-notebook tank game."
 >
   <Sheet
     section="Games"
-    summary="Things built to be played rather than read. All three run in the browser — nothing to install, no account, no server keeping score."
+    summary="Things built to be played rather than read. All four run in the browser — nothing to install, no account, no server keeping score."
     numeral="V"
     fields={[{ label: 'Games', value: String(games.length) }]}
   >

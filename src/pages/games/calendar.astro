@@ -1,0 +1,397 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Sheet from '../../components/Sheet.astro';
+import { LABELS } from '../../utils/calendar';
+import '../../styles/calendar.css';
+
+// The board is static, so its cells are rendered here at build time. Pieces,
+// dragging and the solver live in the page script and src/utils/calendar.ts.
+---
+<BaseLayout
+  title="Calendar"
+  description="A calendar tiling puzzle: fit eight wooden pieces onto the board so only today's month and day are left showing. Every date of the year has a solution, and the page can show you one."
+>
+  <Sheet
+    section="Calendar"
+    summary="Eight pieces, one board of months and days. Fit them all so the only two cells left showing are today's month and today's date. Every day of the year can be done."
+    numeral="III"
+    fields={[
+      { label: 'Board', value: '43 cells' },
+      { label: 'Pieces', value: '8' },
+      { label: 'Puzzles', value: '366' },
+    ]}
+  >
+    <div id="calendar">
+      <div class="cal-head">
+        <label class="apparatus cal-date-label">
+          Date <input type="date" id="cal-date" class="cal-date" />
+        </label>
+        <p class="apparatus-sm cal-status" id="cal-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="cal-stage">
+        <div class="cal-board" id="cal-board" aria-label="Calendar board">
+          {LABELS.map((label, i) =>
+            label ? <div class="cal-cell" data-i={i}>{label}</div> : <div aria-hidden="true"></div>
+          )}
+          <div class="cal-layer" id="cal-layer"></div>
+        </div>
+        <div class="cal-tray" id="cal-tray" aria-label="Pieces not yet placed"></div>
+      </div>
+
+      <div class="cal-bar">
+        <button type="button" class="cal-action" id="cal-turn" disabled>Turn</button>
+        <button type="button" class="cal-action" id="cal-mirror" disabled>Flip</button>
+        <button type="button" class="cal-action" id="cal-clear">Clear</button>
+        <button type="button" class="cal-action" id="cal-solve">Show solution</button>
+      </div>
+
+      <details class="cal-help">
+        <summary class="apparatus">How to play</summary>
+        <div class="cal-help-body">
+          <p>
+            <strong>Goal.</strong> Put all eight pieces on the board without
+            overlapping, so the only two cells left uncovered are the month and
+            day you picked. It starts on today.
+          </p>
+          <ul>
+            <li>Drag a piece onto the board. It snaps to the grid when it fits,
+              and goes back to the tray if you let go anywhere else.</li>
+            <li>Tap a piece to turn it a quarter. Right-click it to flip it over.
+              <em>Turn</em> and <em>Flip</em> do the same to the last piece you
+              touched, which is how to flip on a phone.</li>
+            <li>With a piece focused, <kbd>R</kbd> turns it and <kbd>F</kbd> flips it.</li>
+          </ul>
+          <p>
+            Stuck? <em>Show solution</em> lays out one way to finish the date you
+            picked. There is usually more than one.
+          </p>
+        </div>
+      </details>
+    </div>
+  </Sheet>
+</BaseLayout>
+
+<script>
+  import {
+    type Placement, PIECES, SIZE, MONTHS,
+    cover, dayCell, monthCell, mirror, shape, solve, turn,
+  } from '../../utils/calendar';
+
+  /** A piece's orientation, and where it sits on the board (row null = in the tray). */
+  type State = { t: number; row: number | null; col: number };
+
+  type Drag = {
+    id: number;
+    p: number;
+    el: HTMLElement;
+    fx: number;              // grab point inside the piece, in cells
+    fy: number;
+    x0: number;
+    y0: number;
+    moved: boolean;
+    occ: Uint8Array;         // cells taken by the other pieces
+    snap: { row: number; col: number } | null;
+  };
+
+  let pieces: State[] = [];
+  let sel = -1;
+  let revealed = false;      // the board shows the solver's answer, not the player's
+  let drag: Drag | null = null;
+  let ghost: HTMLElement | null = null;
+  let abort: AbortController | undefined;
+
+  /** Solutions by "month-day", so a date is solved at most once per visit. */
+  const solutions = new Map<string, Placement[] | null>();
+  const solutionFor = (m: number, d: number) => {
+    const key = `${m}-${d}`;
+    if (!solutions.has(key)) solutions.set(key, solve(m, d));
+    return solutions.get(key)!;
+  };
+
+  const idle: (fn: () => void) => void =
+    'requestIdleCallback' in window ? (fn) => requestIdleCallback(fn) : (fn) => setTimeout(fn, 200);
+
+  /**
+   * One piece as an SVG in cell units: a rect per cell, plus a single path for
+   * the outer outline (only the cell edges with no neighbour), so it reads as
+   * one solid block rather than five squares.
+   */
+  function pieceHTML(p: number, t: number, style = '') {
+    const cells = shape(p, t);
+    const w = Math.max(...cells.map(([, c]) => c)) + 1;
+    const h = Math.max(...cells.map(([r]) => r)) + 1;
+    const has = new Set(cells.map(([r, c]) => `${r},${c}`));
+    let d = '';
+    for (const [r, c] of cells) {
+      if (!has.has(`${r - 1},${c}`)) d += `M${c} ${r}h1`;
+      if (!has.has(`${r + 1},${c}`)) d += `M${c} ${r + 1}h1`;
+      if (!has.has(`${r},${c - 1}`)) d += `M${c} ${r}v1`;
+      if (!has.has(`${r},${c + 1}`)) d += `M${c + 1} ${r}v1`;
+    }
+    const rects = cells.map(([r, c]) => `<rect x="${c}" y="${r}" width="1" height="1"/>`).join('');
+    return (
+      `<button type="button" class="cal-piece" data-p="${p}" data-w="${w}"` +
+      ` aria-label="${PIECES[p].name} piece${sel === p ? ', selected' : ''}"${sel === p ? ' data-sel' : ''}` +
+      ` style="width:calc(var(--cell) * ${w});height:calc(var(--cell) * ${h});${style}">` +
+      `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${rects}<path d="${d}"/></svg></button>`
+    );
+  }
+
+  const occupied = (skip: number) => {
+    const occ = new Uint8Array(SIZE * SIZE);
+    pieces.forEach((s, p) => {
+      if (p === skip || s.row === null) return;
+      for (const i of cover(p, s.t, s.row, s.col)!) occ[i] = 1;
+    });
+    return occ;
+  };
+
+  const fits = (p: number, t: number, row: number, col: number, occ: Uint8Array) =>
+    cover(p, t, row, col)?.every((i) => !occ[i]) ?? false;
+
+  const dropGhost = () => {
+    ghost?.remove();
+    ghost = null;
+  };
+
+  function init() {
+    const root = document.getElementById('calendar');
+    if (!root) return;
+
+    abort?.abort();
+    abort = new AbortController();
+    const { signal } = abort;
+    dropGhost();
+    drag = null;
+
+    const board = root.querySelector<HTMLElement>('#cal-board')!;
+    const layer = root.querySelector<HTMLElement>('#cal-layer')!;
+    const tray = root.querySelector<HTMLElement>('#cal-tray')!;
+    const status = root.querySelector<HTMLElement>('#cal-status')!;
+    const dateIn = root.querySelector<HTMLInputElement>('#cal-date')!;
+    const turnBtn = root.querySelector<HTMLButtonElement>('#cal-turn')!;
+    const mirrorBtn = root.querySelector<HTMLButtonElement>('#cal-mirror')!;
+    const cellEl: HTMLElement[] = [];
+    root.querySelectorAll<HTMLElement>('.cal-cell').forEach((el) => (cellEl[Number(el.dataset.i)] = el));
+
+    pieces = PIECES.map(() => ({ t: 0, row: null, col: 0 }));
+    sel = -1;
+    revealed = false;
+    let target = { m: 0, d: 1 };
+
+    tray.innerHTML = PIECES.map(() => `<div class="cal-slot"></div>`).join('');
+    const slots = [...tray.children] as HTMLElement[];
+
+    function update() {
+      const tm = monthCell(target.m);
+      const td = dayCell(target.d);
+      cellEl.forEach((el, i) => el.toggleAttribute('data-target', i === tm || i === td));
+
+      // Eight pieces down cover 41 of 43 cells, so the date is won exactly
+      // when both its cells are among the two left open.
+      const placed = pieces.filter((s) => s.row !== null).length;
+      const done = placed === PIECES.length;
+      const occ = done ? occupied(-1) : null;
+      const won = done && !occ![tm] && !occ![td];
+      const name = `${MONTHS[target.m]} ${target.d}`;
+
+      board.toggleAttribute('data-won', won && !revealed);
+      status.textContent = revealed
+        ? `One way to leave ${name} showing.`
+        : won
+          ? `Solved. Only ${name} is left showing.`
+          : done
+            ? `Every piece is down, but ${name} is covered.`
+            : `Leave ${name} showing · ${placed} of ${PIECES.length} placed`;
+      turnBtn.disabled = mirrorBtn.disabled = sel < 0;
+    }
+
+    function render() {
+      const refocus = (document.activeElement as HTMLElement | null)?.classList.contains('cal-piece');
+      layer.innerHTML = pieces
+        .map((s, p) =>
+          s.row === null ? '' : pieceHTML(p, s.t, `left:calc(var(--cell) * ${s.col});top:calc(var(--cell) * ${s.row})`)
+        )
+        .join('');
+      slots.forEach((slot, p) => (slot.innerHTML = pieces[p].row === null ? pieceHTML(p, pieces[p].t) : ''));
+      // Rebuilding drops focus; give it back so R/F keep working on the same piece.
+      if (refocus && sel >= 0)
+        root!.querySelector<HTMLElement>(`.cal-piece[data-p="${sel}"]`)?.focus({ preventScroll: true });
+      update();
+    }
+
+    /** Turn or flip in place; if the new shape no longer fits there, it goes back to the tray. */
+    function reorient(p: number, fn: (t: number) => number) {
+      const s = pieces[p];
+      s.t = fn(s.t);
+      if (s.row !== null && !fits(p, s.t, s.row, s.col, occupied(p))) s.row = null;
+      revealed = false;
+      render();
+    }
+
+    function select(p: number) {
+      sel = p;
+      root!.querySelectorAll<HTMLElement>('.cal-piece').forEach((el) =>
+        el.toggleAttribute('data-sel', Number(el.dataset.p) === p)
+      );
+      turnBtn.disabled = mirrorBtn.disabled = false;
+    }
+
+    function setDate() {
+      const [, mm, dd] = dateIn.value.split('-').map(Number);
+      if (!mm || !dd) return;
+      target = { m: mm - 1, d: dd };
+      revealed = false;
+      update();
+      // Solve ahead while the page is idle, so the button answers instantly.
+      const { m, d } = target;
+      idle(() => solutionFor(m, d));
+    }
+
+    // ---- Dragging ----
+    root.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !e.isPrimary || drag) return;
+      const el = (e.target as Element).closest<HTMLElement>('.cal-piece');
+      if (!el) return;
+      e.preventDefault(); // no text selection or native image drag
+      const p = Number(el.dataset.p);
+      const r = el.getBoundingClientRect();
+      const cell = r.width / Number(el.dataset.w);
+      select(p);
+      el.focus({ preventScroll: true });
+      drag = {
+        id: e.pointerId, p, el,
+        fx: (e.clientX - r.left) / cell,
+        fy: (e.clientY - r.top) / cell,
+        x0: e.clientX, y0: e.clientY,
+        moved: false, occ: occupied(p), snap: null,
+      };
+    }, { signal });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.moved) {
+        if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return; // still a tap
+        drag.moved = true;
+        const holder = document.createElement('div');
+        holder.innerHTML = pieceHTML(drag.p, pieces[drag.p].t);
+        ghost = holder.firstElementChild as HTMLElement;
+        ghost.classList.add('cal-ghost');
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.tabIndex = -1;
+        document.body.append(ghost);
+        drag.el.style.visibility = 'hidden';
+      }
+      // Per move: one rect read and a transform write. Nothing here triggers
+      // layout, so the ghost stays on the compositor.
+      const L = layer.getBoundingClientRect();
+      const cell = L.width / SIZE;
+      ghost!.style.setProperty('--cell', `${cell}px`);
+      let x = e.clientX - drag.fx * cell;
+      let y = e.clientY - drag.fy * cell;
+      const col = Math.round((x - L.left) / cell);
+      const row = Math.round((y - L.top) / cell);
+      drag.snap = fits(drag.p, pieces[drag.p].t, row, col, drag.occ) ? { row, col } : null;
+      if (drag.snap) {
+        x = L.left + col * cell;
+        y = L.top + row * cell;
+      }
+      ghost!.toggleAttribute('data-snap', !!drag.snap);
+      ghost!.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    }, { signal });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag;
+      drag = null;
+      dropGhost();
+      if (!d.moved) return reorient(d.p, turn); // a tap turns
+      const s = pieces[d.p];
+      if (d.snap) {
+        s.row = d.snap.row;
+        s.col = d.snap.col;
+      } else s.row = null;
+      revealed = false;
+      render();
+    }, { signal });
+
+    window.addEventListener('pointercancel', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      dropGhost();
+      render();
+    }, { signal });
+
+    root.addEventListener('contextmenu', (e) => {
+      const el = (e.target as Element).closest<HTMLElement>('.cal-piece');
+      if (!el) return;
+      e.preventDefault();
+      const p = Number(el.dataset.p);
+      select(p);
+      reorient(p, mirror);
+    }, { signal });
+
+    root.addEventListener('keydown', (e) => {
+      const el = (e.target as Element).closest<HTMLElement>('.cal-piece');
+      if (!el || e.metaKey || e.ctrlKey || e.altKey) return;
+      const fn = e.key === 'r' || e.key === 'R' ? turn : e.key === 'f' || e.key === 'F' ? mirror : null;
+      if (!fn) return;
+      e.preventDefault();
+      const p = Number(el.dataset.p);
+      select(p);
+      reorient(p, fn);
+    }, { signal });
+
+    // ---- Bar ----
+    turnBtn.addEventListener('click', () => sel >= 0 && reorient(sel, turn), { signal });
+    mirrorBtn.addEventListener('click', () => sel >= 0 && reorient(sel, mirror), { signal });
+
+    root.querySelector('#cal-clear')!.addEventListener('click', () => {
+      for (const s of pieces) s.row = null;
+      revealed = false;
+      render();
+    }, { signal });
+
+    root.querySelector('#cal-solve')!.addEventListener('click', () => {
+      const sol = solutionFor(target.m, target.d);
+      if (!sol) {
+        status.textContent = 'That date has no solution.';
+        return;
+      }
+      for (const { p, t, row, col } of sol) pieces[p] = { t, row, col };
+      sel = -1;
+      revealed = true;
+      render();
+    }, { signal });
+
+    dateIn.addEventListener('change', setDate, { signal });
+
+    // Local date, not toISOString(): that is UTC and would be a day off at night.
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    dateIn.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    render();
+    setDate();
+  }
+
+  /** Same boot as the other games: astro:page-load normally, direct start as a fallback. */
+  let started = false;
+  const boot = () => {
+    if (started) return;
+    started = true;
+    init();
+  };
+
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    started = false;
+    abort?.abort();
+    dropGhost();
+    drag = null;
+  });
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+</script>
