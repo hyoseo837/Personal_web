@@ -1,323 +1,152 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Dark mode is driven by a data attribute on <html>, set before paint by the
-   inline script in BaseLayout. The `dark:` variant follows that attribute
-   rather than the media query so the toggle can override the OS. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Iosevka, self-hosted from @fontsource 5.2.5 and subset to Latin with
+   pyftsubset (about 16KB a file; the unsubset files are ~1MB each). Iosevka
+   sets everything; Iosevka Aile, its proportional sibling, sets post bodies
+   so long reading keeps word shapes. */
+@font-face { font-family: "Iosevka"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/iosevka-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Iosevka"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/iosevka-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Iosevka Aile"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/iosevka-aile-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Iosevka Aile"; font-weight: 400; font-style: italic; font-display: swap; src: url("/fonts/iosevka-aile-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Iosevka Aile"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/iosevka-aile-latin-600-normal.woff2") format("woff2"); }
 
 @theme {
-  /* ---- Type. Three faces, each with a job in the apparatus. ----
-     Bodoni states, Caslon argues, the mono counts. */
-  --font-display: "Bodoni Moda", Didot, Georgia, serif;
-  --font-serif: "Libre Caslon Text", Georgia, serif;
-  --font-sans: "Libre Caslon Text", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* ---- Type. Iosevka everywhere; Aile for reading. ---- */
+  --font-display: "Iosevka", ui-monospace, monospace;
+  --font-serif: "Iosevka Aile", "Iosevka", system-ui, sans-serif;
+  --font-sans: "Iosevka", ui-monospace, monospace;
+  --font-mono: "Iosevka", ui-monospace, monospace;
 
-  /* ---- Byrne's three inks. ----
-     These are fields, not accents: each owns a whole region or it does not
-     appear. Every field carries its own type colour, because the three differ
-     too much in lightness to share one. */
-  --color-vermilion: #d8232a;
-  --color-on-vermilion: #f6f5f1;
-  --color-ultramarine: #1c4f9c;
-  --color-on-ultramarine: #f6f5f1;
-  --color-chrome: #f2b705;
-  --color-on-chrome: #17151c;
+  /* ---- The page: white, ink, greys, and one green for today. ----
+     Green is the only colour on the site. It marks today's date on the
+     board, links on hover, focus and selection — nothing else. */
+  --color-ground: #ffffff;
+  --color-plate: #f5f5f4;
+  --color-ink: #161616;
+  --color-ink-muted: #4d4d4d;
+  --color-ink-dim: #707070;
+  --color-rule: #e6e6e4;
+  --color-rule-strong: #c4c4c1;
+  --color-mark: #1a7f5a;
+  --color-mark-deep: #136347;
+  --color-mark-soft: #dcefe6;
 
-  /* Rules, turnstiles and links at text size. Ultramarine rather than
-     vermilion because vermilion measures 4.24:1 on the plate ground and
-     cannot carry body text. */
-  --color-mark: #1c4f9c;
-  --color-mark-deep: #163f7d;
-
-  /* ---- The plate. ---- */
-  --color-ground: #eeece7;
-  --color-plate: #f6f5f1;
-  --color-ink: #17151c;
-  --color-ink-muted: #4a4652;
-  --color-ink-dim: #6d6878;
-  --color-rule: rgba(23, 21, 28, 0.24);
-  --color-rule-strong: rgba(23, 21, 28, 0.55);
-
-  /* Code stays dark in both themes: Shiki runs one dark theme (night-owl),
-     so this must not follow the inverted scale. */
+  /* Code stays dark: Shiki runs one dark theme (night-owl). */
   --color-code-bg: #14131c;
   --color-code-line: rgba(246, 245, 241, 0.09);
 
-  /* A printed plate has no rounded corners and no cast shadow. Squaring the
-     radius scale at the token level squares every element at once. */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
-
-  /* ---- Legacy aliases. ----
-     /about, /projects, /thinking, /archive and /blog still reference the
-     previous world's token names. They are remapped onto this plate so those
-     routes keep building and inherit the new palette until they are rebuilt
-     in their own pass. Do not author new markup against these. */
-  --color-stone-50: #eeece7;
-  --color-stone-100: #e6e3dc;
-  --color-stone-200: #d9d5cc;
-  --color-stone-300: #bcb7b0;
-  --color-stone-400: #8b8694;
-  --color-stone-500: #6d6878;
-  --color-stone-600: #58535f;
-  --color-stone-700: #4a4652;
-  --color-stone-800: #2b2833;
-  --color-stone-900: #17151c;
-  --color-accent: #1c4f9c;
-  --color-accent-hover: #163f7d;
-  --color-accent-ink: #163f7d;
-  --color-accent-soft: rgba(28, 79, 156, 0.08);
-  --color-accent-muted: rgba(28, 79, 156, 0.4);
-  --color-accent-bright: rgba(28, 79, 156, 0.8);
-  --color-surface: #f6f5f1;
-  --color-surface-hover: #eeece7;
-  --color-border-dim: rgba(23, 21, 28, 0.24);
-  --color-border-hover: rgba(23, 21, 28, 0.55);
-  --color-text-main: #17151c;
-  --color-text-muted: #4a4652;
-  --color-text-dim: #6d6878;
-  --color-chip: #e6e3dc;
-  --color-chip-ink: #4a4652;
+  /* The games keep their own physical colours (felt, cards, stones) and
+     still read these three names; they are not part of the page palette. */
+  --color-vermilion: #d8232a;
+  --color-on-vermilion: #ffffff;
+  --color-chrome: #f2b705;
+  --color-on-chrome: #161616;
 }
-
-/* ---------- the negative ---------- */
-/* The same plate reversed, the way Byrne's figures read on a lantern slide.
-   Only tokens are redefined; no component styles live in here. */
-:root[data-theme="dark"] {
-  /* On the dark ground the three inks sit LIGHTER than the field behind them,
-     so all three carry ink type rather than plate type. */
-  --color-vermilion: #e8443f;
-  --color-on-vermilion: #17151c;
-  --color-ultramarine: #4a7fd4;
-  --color-on-ultramarine: #17151c;
-  --color-chrome: #f5c518;
-  --color-on-chrome: #17151c;
-
-  --color-mark: #5184d6;
-  --color-mark-deep: #8fb2e8;
-
-  --color-ground: #12111a;
-  --color-plate: #1b1a24;
-  --color-ink: #f2efe6;
-  --color-ink-muted: #b0aabd;
-  --color-ink-dim: #878193;
-  --color-rule: rgba(242, 239, 230, 0.2);
-  --color-rule-strong: rgba(242, 239, 230, 0.48);
-
-  --color-code-bg: #0c0b12;
-  --color-code-line: rgba(242, 239, 230, 0.08);
-
-  --color-stone-50: #12111a;
-  --color-stone-100: #1b1a24;
-  --color-stone-200: #262430;
-  --color-stone-300: #37343f;
-  --color-stone-400: #878193;
-  --color-stone-500: #9d97a8;
-  --color-stone-600: #b0aabd;
-  --color-stone-700: #cec9d6;
-  --color-stone-800: #e2ded0;
-  --color-stone-900: #f2efe6;
-  --color-accent: #5184d6;
-  --color-accent-hover: #8fb2e8;
-  --color-accent-ink: #8fb2e8;
-  --color-accent-soft: rgba(74, 127, 212, 0.12);
-  --color-accent-muted: rgba(74, 127, 212, 0.4);
-  --color-accent-bright: rgba(74, 127, 212, 0.85);
-  --color-surface: #1b1a24;
-  --color-surface-hover: #22202c;
-  --color-border-dim: rgba(242, 239, 230, 0.2);
-  --color-border-hover: rgba(242, 239, 230, 0.48);
-  --color-text-main: #f2efe6;
-  --color-text-muted: #b0aabd;
-  --color-text-dim: #878193;
-  --color-chip: #262430;
-  --color-chip-ink: #cec9d6;
-}
-
-/* Transitions are driven by Astro's ClientRouter, not the native
-   @view-transition rule: cross-document transitions are still unsupported in
-   Firefox, and the router's fallback="animate" covers it. */
 
 @layer base {
-  /* The running head and the colophon hold still; only the plate changes. */
-  header {
-    view-transition-name: running-head;
-  }
-
-  footer {
-    view-transition-name: colophon;
-  }
+  header { view-transition-name: running-head; }
+  footer { view-transition-name: colophon; }
 
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 0.24s;
+    animation-duration: 0.2s;
     animation-timing-function: ease;
   }
 
-  /* A printed plate: flat ground, no grid, no grain, no cast shadow. */
+  html { accent-color: var(--color-mark); }
+
   body {
     background-color: var(--color-ground);
     color: var(--color-ink);
-    font-family: var(--font-serif);
-    transition: background-color 0.4s, color 0.4s;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   ::selection {
-    background-color: var(--color-chrome);
-    color: var(--color-on-chrome);
+    background-color: var(--color-mark-soft);
+    color: var(--color-ink);
   }
 
-  /* Square, like everything else on the plate. */
   :focus-visible {
     outline: 2px solid var(--color-mark);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
-  :where(time, .tabular) {
-    font-variant-numeric: tabular-nums;
+  :where(time, .tabular) { font-variant-numeric: tabular-nums; }
+
+  /* Links are words with a thin underline, like every page on the ring. */
+  a.link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-rule-strong);
+    transition: color 0.15s, text-decoration-color 0.15s;
   }
+  a.link:hover { color: var(--color-mark); text-decoration-color: currentColor; }
 }
 
 @layer utilities {
-  /* ---- The plate column. Every route's measure lives here, so the whole
-     page's scale is tunable from one value. ---- */
+  /* Every route's measure lives here. */
   .plate-col {
-    @apply mx-auto w-full max-w-[64rem] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[60rem] px-5 sm:px-8;
   }
 
-  /* ---- The proposition. The one display voice on the site. ---- */
+  /* The one display voice: the motto, alone on the home page. */
   .proposition {
     font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
-    font-size: clamp(2.125rem, 6.6vw, 4.75rem);
-    text-wrap: balance;
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-size: clamp(3rem, min(13vw, 12dvh), 6rem);
   }
 
-  /* ---- The apparatus: every label, numeral, count and mark. ---- */
+  /* Small secondary text: dates, counts, labels. Plain words, not caps. */
   .apparatus {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 400;
   }
 
   .apparatus-sm {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    font-weight: 400;
   }
 
-  /* ---- A field: one ink owning a whole region. ---- */
-  .field {
-    background-color: var(--field);
-    color: var(--on-field);
-  }
-
-  .field:hover,
-  .field:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: -0.6rem;
-  }
-
-  .field-vermilion {
-    --field: var(--color-vermilion);
-    --on-field: var(--color-on-vermilion);
-  }
-
-  .field-ultramarine {
-    --field: var(--color-ultramarine);
-    --on-field: var(--color-on-ultramarine);
-  }
-
-  .field-chrome {
-    --field: var(--color-chrome);
-    --on-field: var(--color-on-chrome);
-  }
-
-  /* ---- Proof steps: the numeral hangs in the margin beside its assertion.
-     This is the world's law bending the type rather than labelling it. ---- */
-  .step {
-    display: grid;
-    grid-template-columns: 2.25rem 1fr;
-    column-gap: 1rem;
-  }
-
-  .step-numeral {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
+  /* A filter or tab: plain text, underlined when chosen. */
+  .tab {
     color: var(--color-ink-dim);
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    padding-top: 0.3rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: transparent;
+    transition: color 0.15s, text-decoration-color 0.15s;
+    cursor: pointer;
   }
-
-  /* ---- Legacy utilities, kept so unconverted routes keep building. ---- */
-  .soft-block {
-    @apply bg-surface p-8 md:p-12 border border-border-dim;
-  }
-
-  .chip {
-    @apply inline-flex items-center bg-chip text-chip-ink px-2.5 py-0.5 text-[10px] font-mono font-medium tracking-[0.08em] uppercase border border-border-dim;
-  }
-
-  .icon-box {
-    @apply p-3 bg-accent-soft inline-block text-accent;
-  }
-
-  .label-xs {
-    @apply text-[10px] uppercase tracking-widest font-mono font-semibold text-accent-ink;
-  }
-
-  .heading-serif {
-    @apply font-serif font-semibold text-stone-900;
-  }
-
-  .heading-hero {
-    @apply text-4xl sm:text-5xl md:text-6xl font-display font-medium leading-[1.02] tracking-[-0.02em];
-  }
+  .tab:hover { color: var(--color-ink); }
+  .tab[aria-pressed="true"],
+  .tab[aria-current="page"] { color: var(--color-ink); text-decoration-color: currentColor; }
 
   .prose a.internal {
     @apply text-mark no-underline border-b border-dotted border-mark;
   }
-
-  .prose a.internal:hover {
-    @apply border-solid;
-  }
-
-  .prose a.internal.new {
-    @apply text-ink-dim border-rule cursor-help;
-  }
+  .prose a.internal:hover { @apply border-solid; }
+  .prose a.internal.new { @apply text-ink-dim border-rule cursor-help; }
 }
 
-/* @tailwindcss/typography bakes its palette in as literal oklch() values, so
-   it does NOT follow the token overrides above. Without this, every prose
-   element PostLayout doesn't explicitly override goes unreadable in dark
-   mode. Deliberately unlayered so it wins over the plugin's own .prose rules. */
+/* @tailwindcss/typography bakes its palette in as literal values; point it at
+   the tokens. Unlayered so it wins over the plugin's own .prose rules. */
 .prose {
   --tw-prose-body: var(--color-ink-muted);
   --tw-prose-headings: var(--color-ink);
   --tw-prose-lead: var(--color-ink-muted);
-  --tw-prose-links: var(--color-mark);
+  --tw-prose-links: var(--color-ink);
   --tw-prose-bold: var(--color-ink);
   --tw-prose-counters: var(--color-ink-dim);
   --tw-prose-bullets: var(--color-rule-strong);
   --tw-prose-hr: var(--color-rule);
   --tw-prose-quotes: var(--color-ink);
-  --tw-prose-quote-borders: var(--color-vermilion);
+  --tw-prose-quote-borders: var(--color-rule-strong);
   --tw-prose-captions: var(--color-ink-dim);
   --tw-prose-code: var(--color-ink);
   --tw-prose-pre-code: #d6d2e4;
@@ -326,6 +155,4 @@
   --tw-prose-td-borders: var(--color-rule);
 }
 
-/* KaTeX renders with its own inherited colour; keep it on the ink token so
-   maths doesn't stay black in dark mode. */
 .katex { color: var(--color-ink); }

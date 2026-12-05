@@ -54,37 +54,7 @@ const siteTitle = `${title} - Hyoseo`;
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={new URL(image, Astro.site)} />
 
-    <meta name="theme-color" content="#eeece7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#12111a" media="(prefers-color-scheme: dark)" />
-
-    <!-- Resolve the theme before first paint, or the page flashes light. -->
-    <script is:inline>
-      (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          var dark = saved
-            ? saved === 'dark'
-            : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        } catch (e) {
-          document.documentElement.dataset.theme = 'light';
-        }
-      })();
-
-      // ClientRouter replaces <html>'s attributes on navigation, so re-apply
-      // the theme before the swapped document paints.
-      document.addEventListener('astro:after-swap', function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          var dark = saved
-            ? saved === 'dark'
-            : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        } catch (e) {
-          document.documentElement.dataset.theme = 'light';
-        }
-      });
-    </script>
+    <meta name="theme-color" content="#ffffff" />
 
     <script is:inline type="application/ld+json">
       {
@@ -99,39 +69,31 @@ const siteTitle = `${title} - Hyoseo`;
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..700;1,6..96,500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/iosevka-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/iosevka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
     <ClientRouter fallback="animate" />
   </head>
-  <body class="min-h-screen flex flex-col antialiased">
+  <body class="flex min-h-dvh flex-col antialiased">
     <!--
-      THESIS: The site is one continuous argument, and every note, project and log
-      is a numbered step in it. Refuses the card grid of unrelated sections that
-      every developer portfolio ships.
-      OWN-WORLD: Byrne's Euclid (1847). Plate-white or ink-black ground; vermilion,
-      ultramarine and chrome yellow as flat fields owning whole regions, never as
-      accents on elements. Bodoni Moda states, Libre Caslon argues, JetBrains Mono
-      counts. Hairline rules, hanging indent, zero radius, no cast shadow. State is
-      an apparatus mark — square, turnstile, tombstone, dagger, falsum — never a
-      coloured badge.
-      STORY: A visitor sees a proposition stated at full scale, then the three steps
-      that prove it, and understands within one screen that this is one mind arguing
-      continuously rather than three products bolted into a nav bar.
-      FIRST VIEWPORT: PROPOSITION I. running head; the motto in Bodoni at display
-      scale filling the upper half; beneath a hairline, three full-bleed colour
-      fields — vermilion Writing, ultramarine Work, chrome-yellow Notes — each
-      carrying its step numeral, name and live count; tombstone bottom-right.
-      FORM: The Standing Proof, candidate 3 of 7 on the grounded list, assigned by
-      the roll; seed key 483f1cd1.
+      THESIS: The home page is the motto and one sentence, nothing else. Refuses
+      the hero-plus-cards portfolio and the page of labels around it.
+      OWN-WORLD: White ground, ink, greys, one green for links and focus.
+      Iosevka for everything, Iosevka Aile for post bodies. No boxes, chips, icons, numerals
+      or rules beyond a hairline; hierarchy by type size alone.
+      STORY: A visitor reads the motto, learns who Hyoseo is in one sentence,
+      and picks a word from the nav.
+      FIRST VIEWPORT: Name and nav on one line; the motto very large, the intro
+      under it; footer links. The home page fits one screen.
+      FORM: Just the motto, chosen by the owner over the rolled "Today's Board"
+      (candidate 7 of 7; seed key 0d10e29d).
       FINISH: unreviewed and undocumented is unfinished; this build ends with the
       finish review, the verdict, DESIGN.md, and every shipping raster carrying its
       provenance
     -->
     <Header />
-    <div class="flex-1">
+    <div class="flex flex-1 flex-col">
       <slot />
     </div>
     <Footer />

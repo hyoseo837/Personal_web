@@ -2,16 +2,16 @@
    ghost are built at runtime and never get Astro's scoping attribute, and the
    ghost lives on <body>, outside #calendar. The cal- prefix keeps it contained. */
 
-/* The board is a wooden object, so its palette is fixed in both themes — the
-   same reasoning as the solitaire table. */
+/* White cells on a hairline grid, grey pieces cut apart by white seams, and
+   green only for the date being solved. */
 #calendar,
 .cal-ghost {
-  --frame: #b07f4a;
-  --frame-edge: #7a5430;
-  --well: #ead8b4;
-  --engrave: #5e4024;
-  --seam: rgba(94, 64, 36, 0.28);
-  --piece-edge: #3a2615;
+  --frame: var(--color-ground);
+  --frame-edge: var(--color-rule-strong);
+  --well: var(--color-ground);
+  --engrave: var(--color-ink-dim);
+  --seam: var(--color-rule);
+  --piece-edge: var(--color-ground);
 }
 
 #calendar { container-type: inline-size; }
@@ -42,7 +42,7 @@
   transition: outline-color 0.2s;
   user-select: none;
 }
-.cal-board[data-won] { outline-color: var(--color-chrome); }
+.cal-board[data-won] { outline-color: var(--color-mark); }
 
 .cal-cell {
   display: grid;
@@ -50,15 +50,14 @@
   background: var(--well);
   box-shadow: inset 0 0 0 0.5px var(--seam);
   color: var(--engrave);
-  font-family: var(--font-mono);
-  font-size: calc(var(--cell) * 0.24);
+  font-size: calc(var(--cell) * 0.27);
   font-weight: 500;
-  letter-spacing: 0.04em;
 }
 .cal-cell[data-target] {
-  color: var(--color-vermilion);
-  font-weight: 700;
-  box-shadow: inset 0 0 0 2px var(--color-vermilion);
+  color: var(--color-ground);
+  background: var(--color-mark);
+  font-weight: 600;
+  box-shadow: none;
 }
 
 /* Placed pieces sit on a layer exactly over the 7×7 cells, so a piece at
@@ -109,16 +108,16 @@
   vector-effect: non-scaling-stroke;
 }
 .cal-piece[data-sel] path,
-.cal-piece:focus-visible path { stroke: var(--color-chrome); stroke-width: 3px; }
+.cal-piece:focus-visible path { stroke: var(--color-mark); stroke-width: 3px; }
 
-.cal-piece[data-p="0"] { --tone: #9a6534; }
-.cal-piece[data-p="1"] { --tone: #b47a43; }
-.cal-piece[data-p="2"] { --tone: #8a5a2e; }
-.cal-piece[data-p="3"] { --tone: #c08a52; }
-.cal-piece[data-p="4"] { --tone: #a26d3b; }
-.cal-piece[data-p="5"] { --tone: #7f522b; }
-.cal-piece[data-p="6"] { --tone: #b98448; }
-.cal-piece[data-p="7"] { --tone: #93602f; }
+.cal-piece[data-p="0"] { --tone: #3d3d3d; }
+.cal-piece[data-p="1"] { --tone: #6e6e6e; }
+.cal-piece[data-p="2"] { --tone: #545454; }
+.cal-piece[data-p="3"] { --tone: #9c9c9c; }
+.cal-piece[data-p="4"] { --tone: #616161; }
+.cal-piece[data-p="5"] { --tone: #898989; }
+.cal-piece[data-p="6"] { --tone: #4a4a4a; }
+.cal-piece[data-p="7"] { --tone: #7c7c7c; }
 
 /* The ghost follows the pointer by transform only: no layout, just compositing. */
 .cal-ghost {
@@ -144,7 +143,7 @@
 }
 .cal-date-label { display: flex; align-items: baseline; gap: 0.75rem; color: var(--color-ink-dim); }
 .cal-date {
-  font-family: var(--font-mono);
+  font-family: inherit;
   font-size: 0.875rem;
   color: var(--color-ink);
   background: var(--color-plate);
@@ -158,18 +157,12 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 1.25rem;
-  border-bottom: 1px solid var(--color-rule);
-  padding-bottom: 0.75rem;
 }
 .cal-action {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--color-ink);
   border: 1px solid var(--color-rule-strong);
-  padding: 0.5rem 0.9rem;
+  padding: 0.4rem 0.85rem;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
 }

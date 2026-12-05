@@ -57,6 +57,31 @@ export function shape(p: number, t: number): Cell[] {
   return cells.map(([r, c]): Cell => [r - r0, c - c0]);
 }
 
+/**
+ * Piece p in orientation t as SVG markup in cell units: a rect per cell, plus
+ * one path tracing only the outer edges (cell sides with no neighbour), so it
+ * reads as one solid block rather than five squares. Returns its size too.
+ */
+export function pieceSVG(p: number, t: number): { svg: string; w: number; h: number } {
+  const cells = shape(p, t);
+  const w = Math.max(...cells.map(([, c]) => c)) + 1;
+  const h = Math.max(...cells.map(([r]) => r)) + 1;
+  const has = new Set(cells.map(([r, c]) => `${r},${c}`));
+  let d = '';
+  for (const [r, c] of cells) {
+    if (!has.has(`${r - 1},${c}`)) d += `M${c} ${r}h1`;
+    if (!has.has(`${r + 1},${c}`)) d += `M${c} ${r + 1}h1`;
+    if (!has.has(`${r},${c - 1}`)) d += `M${c} ${r}v1`;
+    if (!has.has(`${r},${c + 1}`)) d += `M${c + 1} ${r}v1`;
+  }
+  const rects = cells.map(([r, c]) => `<rect x="${c}" y="${r}" width="1" height="1"/>`).join('');
+  return {
+    svg: `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${rects}<path d="${d}"/></svg>`,
+    w,
+    h,
+  };
+}
+
 /** Board cell indices piece p covers at (row, col), or null if any falls off or on a cut. */
 export function cover(p: number, t: number, row: number, col: number): number[] | null {
   const out: number[] = [];

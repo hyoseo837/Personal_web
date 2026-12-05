@@ -9,17 +9,11 @@ import '../../styles/calendar.css';
 ---
 <BaseLayout
   title="Calendar"
-  description="A calendar tiling puzzle: fit eight wooden pieces onto the board so only today's month and day are left showing. Every date of the year has a solution, and the page can show you one."
+  description="A calendar tiling puzzle: fit eight pieces onto the board so only today's month and day are left showing. Every date of the year has a solution, and the page can show you one."
 >
   <Sheet
     section="Calendar"
     summary="Eight pieces, one board of months and days. Fit them all so the only two cells left showing are today's month and today's date. Every day of the year can be done."
-    numeral="III"
-    fields={[
-      { label: 'Board', value: '43 cells' },
-      { label: 'Pieces', value: '8' },
-      { label: 'Puzzles', value: '366' },
-    ]}
   >
     <div id="calendar">
       <div class="cal-head">
@@ -75,7 +69,7 @@ import '../../styles/calendar.css';
 <script>
   import {
     type Placement, PIECES, SIZE, MONTHS,
-    cover, dayCell, monthCell, mirror, shape, solve, turn,
+    cover, dayCell, monthCell, mirror, pieceSVG, solve, turn,
   } from '../../utils/calendar';
 
   /** A piece's orientation, and where it sits on the board (row null = in the tray). */
@@ -112,29 +106,12 @@ import '../../styles/calendar.css';
   const idle: (fn: () => void) => void =
     'requestIdleCallback' in window ? (fn) => requestIdleCallback(fn) : (fn) => setTimeout(fn, 200);
 
-  /**
-   * One piece as an SVG in cell units: a rect per cell, plus a single path for
-   * the outer outline (only the cell edges with no neighbour), so it reads as
-   * one solid block rather than five squares.
-   */
   function pieceHTML(p: number, t: number, style = '') {
-    const cells = shape(p, t);
-    const w = Math.max(...cells.map(([, c]) => c)) + 1;
-    const h = Math.max(...cells.map(([r]) => r)) + 1;
-    const has = new Set(cells.map(([r, c]) => `${r},${c}`));
-    let d = '';
-    for (const [r, c] of cells) {
-      if (!has.has(`${r - 1},${c}`)) d += `M${c} ${r}h1`;
-      if (!has.has(`${r + 1},${c}`)) d += `M${c} ${r + 1}h1`;
-      if (!has.has(`${r},${c - 1}`)) d += `M${c} ${r}v1`;
-      if (!has.has(`${r},${c + 1}`)) d += `M${c + 1} ${r}v1`;
-    }
-    const rects = cells.map(([r, c]) => `<rect x="${c}" y="${r}" width="1" height="1"/>`).join('');
+    const { svg, w, h } = pieceSVG(p, t);
     return (
       `<button type="button" class="cal-piece" data-p="${p}" data-w="${w}"` +
       ` aria-label="${PIECES[p].name} piece${sel === p ? ', selected' : ''}"${sel === p ? ' data-sel' : ''}` +
-      ` style="width:calc(var(--cell) * ${w});height:calc(var(--cell) * ${h});${style}">` +
-      `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${rects}<path d="${d}"/></svg></button>`
+      ` style="width:calc(var(--cell) * ${w});height:calc(var(--cell) * ${h});${style}">${svg}</button>`
     );
   }
 

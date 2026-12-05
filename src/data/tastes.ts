@@ -155,20 +155,6 @@ export const tastes: TasteItem[] = [
     description: "Always appreciated its simple design and resilient nature.",
   },
   {
-    id: "taste-pkmn-torterra",
-    name: "Torterra",
-    category: "pokemon",
-    pid: 389,
-    description: 'The "Continent Pokémon." Represents stability and growth.',
-  },
-  {
-    id: "taste-pkmn-absol",
-    name: "Absol",
-    category: "pokemon",
-    pid: 359,
-    description: "A misunderstood guardian. Elegant design with a dark backstory.",
-  },
-  {
     id: "taste-pkmn-buizel",
     name: "Buizel",
     category: "pokemon",
@@ -176,10 +162,10 @@ export const tastes: TasteItem[] = [
     description: "Swift and energetic. One of my favorites from the Sinnoh region.",
   },
   {
-    id: "taste-pkmn-riolu",
-    name: "Riolu",
+    id: "taste-pkmn-turtwig",
+    name: "Turtwig",
     category: "pokemon",
-    pid: 447,
-    description: "Small but determined. A symbol of potential and aura.",
+    pid: 387,
+    description: 'The "Tiny Leaf Pokémon," and the first stage of Torterra.',
   },
 ];

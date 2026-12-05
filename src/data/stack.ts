@@ -2,16 +2,17 @@ export const stack = {
   hardware: [
     { name: "Galaxy Book 2 pro", detail: "Workstation" },
     { name: "Galaxy Tab S10 FE +", detail: "Digital Paper" },
-    { name: "Galaxy Phone", detail: "Daily Driver" },
     { name: "Galaxy Buds 3 pro", detail: "Audio" },
+    { name: "Anker Soundcore Space 2", detail: "Audio" },
     { name: "Logitech pro wireless", detail: "Mouse" },
+    { name: "TH80 v2", detail: "Keyboard" },
   ],
   software: [
     { name: "VS Code", detail: "Editor" },
-    { name: "Python", detail: "General Purpose" },
     { name: "Obsidian", detail: "Knowledge Management" },
-    { name: "Claude Code", detail: "AI Assistant" },
+    { name: "Claude Code (Opus 5.5)", detail: "AI Assistant" },
     { name: "Firefox", detail: "Browser" },
+    { name: "Iosevka", detail: "Font" },
   ],
   skills: {
     hard: [

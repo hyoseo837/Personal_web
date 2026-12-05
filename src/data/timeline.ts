@@ -11,7 +11,7 @@ export const timeline: TimelineEntry[] = [
     id: "timeline-ottawa-coop",
     period: "2026.09 - now",
     place: "Ottawa, Canada",
-    detail: "Incoming co-op at Statistics Canada",
+    detail: "Co-op at Statistics Canada",
   },
   {
     id: "timeline-waterloo-cs",

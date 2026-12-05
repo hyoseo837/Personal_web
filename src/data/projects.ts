@@ -1,24 +1,11 @@
-import {
-  BookOpen,
-  Spade,
-  ChartScatter,
-  Gamepad2,
-  Activity,
-  Layers,
-  Box,
-  Bot,
-  PersonStanding,
-  Languages,
-  LayoutDashboard,
-  Newspaper,
-} from "lucide-astro";
 
 export interface Project {
   id: string;
   title: string;
   stack: string;
   description: string;
-  icon: any;
+  /** Unused since the redesign; read only by the parked ProjectMedia component. */
+  icon?: any;
   github?: string;
   github_backend?: string;
   link?: string;
@@ -53,7 +40,6 @@ export const projects: Project[] = [
       "Hacker News as a vertical swipe feed — enough to know what happened in tech, in about two minutes. Swipe up for the next story as one plain sentence, swipe right for the figures behind it; both axes are plain CSS scroll-snap, no framework. A nightly GitHub Action has Gemini write the cards into one JSON file a day, and the commit is the deploy — no server, no build step, no dependencies.",
     github: "https://github.com/hyoseo837/hn-scroller",
     link: "https://hn.hyoseo.dev",
-    icon: Newspaper,
     duration: "2026.09 - present",
     media: { type: 'demo' },
   },
@@ -66,7 +52,6 @@ export const projects: Project[] = [
     github: "https://github.com/hyoseo837/ww-extension",
     video: "https://www.youtube.com/watch?v=oh_4EEv-ILs",
     status: "archived",
-    icon: Bot,
     duration: "2026.05 - 2026.07",
     media: { type: 'demo' },
   },
@@ -77,7 +62,6 @@ export const projects: Project[] = [
     description:
       "A highly customizable finance dashboard that helps users build the habit of 'looking around' — showing asset prices and news on a single screen. Async SQLAlchemy over PostgreSQL with Alembic migrations, APScheduler jobs pulling quotes and feedparser news on a timer, and a React 19 front end where every widget drags into the layout you want. Ships as a production docker-compose.",
     github: "https://github.com/hyoseo837/macro_dashboard",
-    icon: LayoutDashboard,
     duration: "2026.04 - 2026.05",
     media: { type: 'demo' },
   },
@@ -88,7 +72,6 @@ export const projects: Project[] = [
     description:
       "A web application that provides English learning materials for Korean speakers. Utilizes Gemini API for content generation and features a modern frontend built with React and Tailwind CSS.",
     github: "https://github.com/hyoseo837/empkl",
-    icon: Languages,
     duration: "2026.03 - 2026.03",
     media: { type: 'demo' },
   },
@@ -100,7 +83,6 @@ export const projects: Project[] = [
       "Redesigned and rebuilt my personal website and Blog with a modern look and improved performance.",
     github: "https://github.com/hyoseo837/Personal_web",
     link: "https://hyoseo.dev",
-    icon: PersonStanding,
     duration: "2026.03 - 2026.03",
     media: { type: 'demo' },
   },
@@ -110,7 +92,6 @@ export const projects: Project[] = [
     stack: "React · Python-fastapi · AWS",
     description:
       "Built a full-stack flashcard architecture aimed at providing a Quizlet-like experience. A deep dive into backend systems and data persistence.",
-    icon: BookOpen,
     github: "https://github.com/hyoseo837/Dchup",
     github_backend: "https://github.com/hyoseo837/dchup2_Backend",
     status: "archived",
@@ -123,7 +104,6 @@ export const projects: Project[] = [
     stack: "Python · Pandas · Matplotlib · AI",
     description:
       "Analyzed 22,000 wildfire records in Alberta. Built an AI model to predict wildfire sizes and understand their impact on indigenous civilizations. Won the MEF Award.",
-    icon: ChartScatter,
     github: "https://github.com/hyowon2jjang/CxC-hackathon",
     duration: "2024.02 - 2024.03",
     media: { type: 'demo' },
@@ -134,7 +114,6 @@ export const projects: Project[] = [
     stack: "HTML · CSS · JavaScript",
     description:
       "A minimalist mini-game built as a Chrome Extension. Focused on smooth animations and simple, addictive mechanics.",
-    icon: Gamepad2,
     link: "https://chrome.google.com/webstore/detail/keep-orbt/fnojejaphahikdnanchmnccmilgnffmf?hl=en",
     duration: "2022.02 - 2023.05",
     media: { type: 'demo' },
@@ -145,7 +124,6 @@ export const projects: Project[] = [
     stack: "Python · Pygame",
     description:
       "IB Computer Science IA project. A solver that visualizes the solution process for a Rubik's cube with a custom UI.",
-    icon: Box,
     github: "https://github.com/hyoseo837/Rubik-Cube-Helper",
     duration: "2022.07 - 2023.05",
     media: { type: 'demo' },
@@ -156,7 +134,6 @@ export const projects: Project[] = [
     stack: "React",
     description:
       "A complete reconstruction of the SHENZHEN I/O solitaire card game in React. The project where I truly mastered React's state management.",
-    icon: Spade,
     github: "https://github.com/hyoseo837/ddanzt",
     link: "/games/solitaire",
     duration: "2023.10 - 2024.01",
@@ -168,7 +145,6 @@ export const projects: Project[] = [
     stack: "C++",
     description:
       "IB Extended Essay project. Researched complex numbers and Newton's method to generate precise fractal images at specific resolutions.",
-    icon: Layers,
     github:
       "https://github.com/hyoseo837/Learning-Cpp/blob/master/Gravitation/NewtonFractal.cpp",
     duration: "high school - 2023.05",
@@ -180,7 +156,6 @@ export const projects: Project[] = [
     stack: "C++ · SFML",
     description:
       "A physics simulator based on the laws of gravitation. Calculates field strength and executes based on classical mechanics.",
-    icon: Activity,
     github:
       "https://github.com/hyoseo837/Learning-Cpp/blob/master/Gravitation/Gravitation.cpp",
     duration: "high school - 2023.05",
@@ -192,7 +167,6 @@ export const projects: Project[] = [
     stack: "Python · Pygame",
     description:
       "MYP Personal Project. A simulator that visualizes disease spread based on simple contact rules.",
-    icon: Activity,
     github: "https://github.com/hyoseo837/infection_simulation",
     duration: "high school - 2023.05",
     media: { type: 'demo' },

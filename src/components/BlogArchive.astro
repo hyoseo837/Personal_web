@@ -56,80 +56,49 @@ const initialCount = countFor(initial);
 
 const activeBlurb = categoryMeta.find((c) => c.slug === initial)?.blurb ?? categoryMeta[0].blurb;
 
-const sheetFields = [
-  { label: 'Pieces', value: String(posts.length) },
-  { label: 'Categories', value: String(visibleCategories.length - 1) },
-  { label: 'Latest', value: posts[0] ? formatDate(posts[0].data.date) : '—' },
-  { label: 'Archive', value: `${leetcodeCount} solutions` },
-];
 ---
 
-<Sheet section="Writing" summary={activeBlurb} fields={sheetFields}>
+<Sheet section="Writing">
   <div data-archive data-initial={initial}>
+    <p class="-mt-6 mb-8 max-w-[60ch] text-ink-muted md:-mt-8" data-blurb>{activeBlurb}</p>
 
-  <!-- Category pills: real links, intercepted by JS to filter without navigating -->
-  <div class="flex flex-wrap gap-2 mb-8" data-pills>
-    {visibleCategories.map((c) => (
-      <a
-        href={c.slug === 'writing' ? '/blog' : `/blog/${c.slug}`}
-        data-category={c.slug}
-        data-blurb-text={c.blurb}
-        aria-current={c.slug === initial ? 'page' : undefined}
-        class:list={[
-          'px-4 py-2 text-xs font-mono font-medium uppercase tracking-[0.12em] border border-border-dim transition-colors inline-flex items-center gap-2',
-          c.slug === initial
-            ? 'bg-accent text-white'
-            : 'bg-surface text-text-muted hover:bg-stone-200',
-        ]}
-      >
-        {c.label}
-        <span class="tabular-nums font-normal opacity-60">{countFor(c.slug)}</span>
-      </a>
-    ))}
-  </div>
-
-  <div>
-    {posts.map((post) => (
-      <article
-        class="py-8 border-b border-stone-300/40"
-        data-post
-        data-category={post.data.category}
-        hidden={!isVisible(post.data.category)}
-      >
-        <div class="flex items-center gap-3 mb-3">
-          <time class="text-[10px] uppercase tracking-widest font-sans font-bold text-stone-400">
-            {formatDate(post.data.date)}
-          </time>
-          <span class="text-stone-300 text-xs">•</span>
-          <span class="chip">{post.data.category}</span>
-        </div>
-        <h2 class="text-2xl md:text-3xl font-serif text-stone-900 leading-snug mb-3">
-          <a href={`/blog/${getSlugFromId(post.id)}`} class="hover:text-accent transition-colors">
-            {post.data.title}
-          </a>
-        </h2>
-        {post.data.summary && (
-          <p class="text-text-muted font-serif text-base leading-relaxed">
-            {post.data.summary}
-          </p>
-        )}
-      </article>
-    ))}
-  </div>
-
-  <div class="py-20 text-center soft-block" data-empty hidden={initialCount > 0}>
-    <p class="text-stone-400 font-serif italic text-xl">No posts found in this category yet.</p>
-    <p class="mt-2 text-stone-300 label-xs">Stay tuned for future updates.</p>
-  </div>
-
-  {leetcodeCount > 0 && (
-    <div class="mt-16 text-center">
-      <a href="/archive" class="label-xs text-stone-400 hover:text-accent transition-colors">
-        {leetcodeCount} LeetCode solutions in the archive →
-      </a>
+    <!-- Category tabs: real links, intercepted by JS to filter without navigating -->
+    <div class="mb-8 flex flex-wrap gap-x-5 gap-y-1" data-pills>
+      {visibleCategories.map((c) => (
+        <a
+          href={c.slug === 'writing' ? '/blog' : `/blog/${c.slug}`}
+          data-category={c.slug}
+          data-blurb-text={c.blurb}
+          aria-current={c.slug === initial ? 'page' : undefined}
+          class="tab"
+        >
+          {c.slug === 'writing' ? 'all' : c.label.toLowerCase()} <span class="tabular text-ink-dim">{countFor(c.slug)}</span>
+        </a>
+      ))}
     </div>
-  )}
 
+    <ul>
+      {posts.map((post) => (
+        <li data-post data-category={post.data.category} hidden={!isVisible(post.data.category)}>
+          <a
+            href={`/blog/${getSlugFromId(post.id)}`}
+            class="group grid grid-cols-[6.5rem_1fr] gap-4 border-t border-rule py-3.5 sm:grid-cols-[7.5rem_1fr_auto]"
+          >
+            <time class="apparatus pt-0.5 text-ink-dim">{formatDate(post.data.date)}</time>
+            <span class="text-ink transition-colors group-hover:text-mark">{post.data.title}</span>
+            <span class="apparatus col-start-2 text-ink-dim sm:col-start-auto sm:pt-0.5">{post.data.category}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="py-10 text-ink-dim" data-empty hidden={initialCount > 0}>Nothing in this category yet.</p>
+
+    {leetcodeCount > 0 && (
+      <p class="apparatus mt-10">
+        <a href="/archive" class="link text-ink-dim">{leetcodeCount} LeetCode solutions are in the archive →</a>
+      </p>
+    )}
   </div>
 </Sheet>
 
@@ -153,11 +122,6 @@ const sheetFields = [
     const select = (category: string, push: boolean) => {
       pills.querySelectorAll<HTMLElement>('[data-category]').forEach((pill) => {
         const on = pill.dataset.category === category;
-        pill.classList.toggle('bg-accent', on);
-        pill.classList.toggle('text-white', on);
-        pill.classList.toggle('bg-surface', !on);
-        pill.classList.toggle('text-text-muted', !on);
-        pill.classList.toggle('hover:bg-stone-200', !on);
         if (on) {
           pill.setAttribute('aria-current', 'page');
           if (pill.dataset.blurbText) blurb.textContent = pill.dataset.blurbText;
