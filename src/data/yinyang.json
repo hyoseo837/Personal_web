@@ -434,5 +434,9 @@
  "2026-12-12": {
   "n": 30,
   "clues": "W..............................W.BB.B...BBBBBB.B.BBB.BBB.B..........B.WWWWW.B.B...B...B....W...WW..WW.........B...B...B..WB.........WWW.B..B.BBB.B.B...W.B.......B.BBB.B........B.B..W....B.B...........B.B.B......W.W.W.B..W.W..B.B.B.B.B.B.B.......W.W.B.BBB..B.B.......B.B...W..W.W..B.WWW......BBBB.B.....W..W.W.W.....WB...B.....B.B....W.W..W.B.W.W....B.BBBB..B...W.W.W.W...B.....B.B........B..W..W..WW.W..B.BBB...BBBBBB.B..W...W.W..W...B.B.B.B............B...W...B..B.B.B..BB.B.BB...W..WB.W.W....B.B.B....B.B......WW..B.W.B.B.B.B..B.B.B..BB...W.BB....WB.B.B.B.B.B.........W....B.B..B.B.B.B.B..BBB.BBB....B.B....WB.B...B.B.B...B...B....B.B.B..B.B.B...B.B.B...B.B...B..B...WB..B....B..B.B.B.......B.B.B...B..BB..B.B.B.B..B....B..B...WB..B...B..B.B.B.B.B....B.B.B...B.......B..B.B.B.B...B..B.BW.....B.B...B.B.B.B.B..B.B.B.BWB....B.B..B....B.B.B.........W.BB.........BB....................................."
+ },
+ "2026-12-13": {
+  "n": 30,
+  "clues": ".................................W...........W.........BBBB..B...B.B.B.B.B.B.B.B.B.B.......B..B...........B........BBBW.B..B.B.B.B...B....W.W.W.........WWW...B......B.....W..W...........W....BW......B.......B....W.W..BBB..BB..B.W.W.W.W..........B.........B.BB.........B..B.B.....B.BBW.....B.B.B...W....B...B......B.B..B....W.W..W...B....B..W.W.........W.W.W.W......W........W.....B.....W.....WBB..B...B.BBB..W..BWB.BWB....B.....W.......WB..B..B.BWB....B...B....BBBB...B...WB.BWB.....B.BBBBB..B.W.B...B..BB.WB..........W.W......B......B...B..B..BBB..W.WB.B.WWB.B......W.....B..W....WB.BW........B...W..B...W..B.W.B.B...BB......W.W....B..B.B..WB..B......W.....W.......B.WB..B.B..B...W.W.W.BW...B...B....WB..B.B..W.W.........B.W.B.B...B.B...B.W..WWWWW.......WB..B.B....WB....W...BBB...B....B..B...B...BB...W...W.....B.B......B...WB.W.B...BW.....B...B.B.B.B.B..B...B.B.B.W................................"
  }
 }
