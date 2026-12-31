@@ -9,7 +9,7 @@ export interface TimelineEntry {
 export const timeline: TimelineEntry[] = [
   {
     id: "timeline-ottawa-coop",
-    period: "2026.09 - now",
+    period: "2026.09 - 2026.12",
     place: "Ottawa, Canada",
     detail: "Co-op at Statistics Canada",
   },

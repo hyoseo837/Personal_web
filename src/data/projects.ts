@@ -33,14 +33,33 @@ export const projects: Project[] = [
   //   duration: "optional project duration",
   // },
   {
+    id: "phone-companion",
+    title: "Phone Companion",
+    stack: "Rust · Kotlin · Jetpack Compose · TCP over USB (adb)",
+    description:
+      "My old phone, turned into a control panel for my laptop. So far it is a numpad: an Android app sends key presses over USB to a small Rust server on Windows, which types them. The two talk in a small binary protocol of my own, and the app reconnects by itself when the cable comes out. Also how I'm learning Rust, so I'm writing the code by hand.",
+    duration: "2026.12 - present",
+  },
+  {
+    id: "the-glint",
+    title: "The Glint",
+    stack: "TypeScript · PixiJS · Vite",
+    description:
+      "A turn-based roguelike for the browser, on a hex board. One tap is one turn: you act, then every enemy does. Got as far as one act — a branching map of fights, elites, rests, shops and a boss, and twelve powers in four directions. Placeholder art; the skill tree it was meant to be about never got finished. Stopped at v0.3.0.",
+    github: "https://github.com/hyoseo837/the-glint",
+    status: "archived",
+    duration: "2026.11 - 2026.12",
+  },
+  {
     id: "hn-scroller",
     title: "HN Scroller",
-    stack: "Python stdlib · Gemini API · vanilla JS · CSS scroll-snap · GitHub Actions · Cloudflare Pages",
+    stack: "Python stdlib · OpenAI API · vanilla JS · CSS scroll-snap · GitHub Actions · Cloudflare Pages",
     description:
-      "Hacker News as a vertical swipe feed — enough to know what happened in tech, in about two minutes. Swipe up for the next story as one plain sentence, swipe right for the figures behind it; both axes are plain CSS scroll-snap, no framework. A nightly GitHub Action has Gemini write the cards into one JSON file a day, and the commit is the deploy — no server, no build step, no dependencies.",
+      "Hacker News as a vertical swipe feed — enough to know what happened in tech, in about two minutes. Swipe up for the next story as one plain sentence, swipe right for the figures behind it; both axes are plain CSS scroll-snap, no framework. A GitHub Action, every six hours, had an OpenAI model write the cards into one JSON file a day, and the commit was the deploy — no server, no build step, no dependencies. Ran for two months, then I stopped it: nobody really used it, me included.",
     github: "https://github.com/hyoseo837/hn-scroller",
     link: "https://hn.hyoseo.dev",
-    duration: "2026.09 - present",
+    status: "archived",
+    duration: "2026.09 - 2026.11",
     media: { type: 'demo' },
   },
   {

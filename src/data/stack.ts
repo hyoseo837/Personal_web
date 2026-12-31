@@ -19,6 +19,7 @@ export const stack = {
       { name: "Python", detail: "FastAPI, Pandas, Matplotlib, Pygame" },
       { name: "C / C++", detail: "SFML, System Architectures" },
       { name: "JavaScript / TS", detail: "React, Node.js, Astro" },
+      { name: "Rust", detail: "Learning now, by building Phone Companion" },
       { name: "AWS", detail: "EC2, RDS, Deployment" },
       { name: "Database", detail: "PostgreSQL, SQL, CSV" },
       { name: "Tools", detail: "Git, Linux, Jupyter, Expo" },
