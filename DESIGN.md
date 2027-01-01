@@ -1,15 +1,15 @@
 ---
 name: hyoseo.dev
-description: A white page set in Iosevka, the motto, and a slime.
+description: A cream page set in Iosevka, the motto, and a slime.
 colors:
-  ground: "#ffffff"
-  plate: "#f5f5f4"
+  ground: "#f7f3ec"
+  plate: "#ede7dc"
   ink: "#161616"
-  ink-muted: "#4d4d4d"
-  ink-dim: "#707070"
-  rule: "#e6e6e4"
-  rule-strong: "#c4c4c1"
-  mark: "#1a7f5a"
+  ink-muted: "#4d4943"
+  ink-dim: "#696359"
+  rule: "#e5ddd0"
+  rule-strong: "#c5baa9"
+  mark: "#17734f"
   mark-deep: "#136347"
   mark-soft: "#dcefe6"
   code-bg: "#14131c"
@@ -119,7 +119,7 @@ components:
 The home page is the motto, very large, one sentence about who Hyoseo is, and
 a green slime Hyoseo drew in MS Paint in grade 10 (the same drawing is the
 site icon). No hero photo, no lists, no board. Everything around it is
-deliberately plain: a white page, one typeface family, words for links, and hierarchy
+deliberately plain: a cream page, one typeface family, words for links, and hierarchy
 carried by type size alone. (A self-solving calendar board was tried on the
 home page and removed by the owner; the puzzle lives at `/games/calendar`.)
 
@@ -133,11 +133,11 @@ sections. The previous "Standing Proof" (Byrne's Euclid) world is retired.
 
 ## Colors
 
-- **Ground** (`{colors.ground}`): the page. Pure white, not paper.
+- **Ground** (`{colors.ground}`): the page. Warm cream. Pure white was too bright to read on.
 - **Ink** (`{colors.ink}`): titles and primary text.
 - **Ink Muted** (`{colors.ink-muted}`): running prose and descriptions.
 - **Ink Dim** (`{colors.ink-dim}`): dates, counts, secondary labels, inactive
-  nav. 4.9:1 on white.
+  nav. 5.1:1 on the ground.
 - **Rule** (`{colors.rule}`) / **Rule Strong** (`{colors.rule-strong}`): the
   hairline between list rows, and link underlines.
 - **Mark** (`{colors.mark}`): the only colour. Link hover, focus ring,

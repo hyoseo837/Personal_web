@@ -31,17 +31,9 @@ const categoryMeta = [
     blurb: 'Longer and messier — written to work something out, not to explain it.',
   },
   { slug: 'TIL', label: 'TIL', blurb: 'Small things I learned and wanted to keep.' },
-  {
-    slug: 'tech-news',
-    label: 'Tech News',
-    blurb: 'Notes on what is happening in the industry.',
-  },
 ];
 
-// LeetCode solutions live at /archive and are deliberately excluded here.
-const allPosts = await getAllPosts();
-const posts = allPosts.filter((p) => p.data.category !== 'leetcode');
-const leetcodeCount = allPosts.length - posts.length;
+const posts = await getAllPosts();
 
 const countFor = (slug: string) =>
   slug === 'writing' ? posts.length : posts.filter((p) => p.data.category === slug).length;
@@ -93,12 +85,6 @@ const activeBlurb = categoryMeta.find((c) => c.slug === initial)?.blurb ?? categ
     </ul>
 
     <p class="py-10 text-ink-dim" data-empty hidden={initialCount > 0}>Nothing in this category yet.</p>
-
-    {leetcodeCount > 0 && (
-      <p class="apparatus mt-10">
-        <a href="/archive" class="link text-ink-dim">{leetcodeCount} LeetCode solutions are in the archive →</a>
-      </p>
-    )}
   </div>
 </Sheet>
 

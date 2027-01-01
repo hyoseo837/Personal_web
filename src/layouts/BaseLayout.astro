@@ -13,7 +13,7 @@ interface Props {
 
 const {
   title,
-  description = "Hyoseo Lee — computer science at the University of Waterloo. Projects, dev logs, and a garden of notes on philosophy and logic.",
+  description = "Hyoseo Lee — computer science at the University of Waterloo. Projects, dev logs, and writing on systems, logic, and language.",
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   image = "/android-chrome-512x512.png",
 } = Astro.props;
@@ -54,7 +54,7 @@ const siteTitle = `${title} - Hyoseo`;
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={new URL(image, Astro.site)} />
 
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f7f3ec" />
 
     <script is:inline type="application/ld+json">
       {

@@ -3,8 +3,7 @@
 ## Commands
 
 `npm run test` runs `src/scripts/check-data.ts`, a regex-based data integrity
-check over `src/data/` - it is NOT a unit-test runner. `vitest` is in
-devDependencies but nothing is wired to it, and there is no linter.
+check over `src/data/` - it is NOT a unit-test runner. There is no linter.
 
 **Always run `npm run test` after editing `src/data/*.ts`** to catch duplicate IDs.
 

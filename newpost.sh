@@ -3,7 +3,7 @@ set -euo pipefail
 
 usage() {
   echo "Usage: $0 \"Post title\" <category>"
-  echo "  category: TIL | brain-dumps | dev-log | tech-news"
+  echo "  category: TIL | brain-dumps | dev-log | thoughts"
   exit 1
 }
 
@@ -15,7 +15,7 @@ title="$1"
 category="$2"
 
 case "$category" in
-  TIL|brain-dumps|dev-log|tech-news) ;;
+  TIL|brain-dumps|dev-log|thoughts) ;;
   *)
     echo "Error: unknown category '$category'"
     usage

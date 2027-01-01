@@ -7,8 +7,6 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import remarkToc from 'remark-toc';
-import remarkCollapse from 'remark-collapse';
 import remarkWikiLink from 'remark-wiki-link';
 
 // remark-wiki-link needs the full permalink list at config-load time, and this file
@@ -35,15 +33,16 @@ const resolveWikiLink = (name) => {
 export default defineConfig({
   site: 'https://hyoseo.dev',
   integrations: [sitemap()],
-  // LeetCode solutions moved out of the blog to /archive; keep the old URL alive.
+  // Sections that were folded into Writing; keep their old addresses alive.
   redirects: {
-    '/blog/leetcode': '/archive',
+    '/thinking': '/blog',
+    '/archive': '/blog',
+    '/blog/leetcode': '/blog',
+    '/blog/tech-news': '/blog',
   },
   markdown: {
     remarkPlugins: [
       remarkMath,
-      remarkToc,
-      [remarkCollapse, { test: 'Table of contents' }],
       [
         remarkWikiLink,
         {

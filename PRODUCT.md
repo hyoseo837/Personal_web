@@ -25,17 +25,17 @@ Success is that the site is **unmistakably his**. A stranger should remember the
 
 ## Positioning
 
-A CS student's site that reads as one continuous mind rather than three separate products bolted together. The portfolio, the technical logs, and the philosophical notes are not siblings in a nav bar — they cross-reference each other (Obsidian-style `[[wiki-links]]` resolve across the whole post corpus, projects carry the dev logs that produced them, notes carry maturity stages). The unifying claim is that low-level systems, logic, and language keep turning out to be the same problem; the site is the evidence.
+A CS student's site that reads as one continuous mind rather than three separate products bolted together. The portfolio, the technical logs, and the philosophical notes are not siblings in a nav bar — they cross-reference each other (Obsidian-style `[[wiki-links]]` resolve across the whole post corpus, projects carry the dev logs that produced them). The unifying claim is that low-level systems, logic, and language keep turning out to be the same problem; the site is the evidence.
 
 Neighboring student portfolios can copy the sections. They cannot truthfully copy the interlinked corpus or the stated position that breadth, not a niche, is the point.
 
 ## Operating Context
 
-- Content lives in two systems that coexist by design: TypeScript data objects in `src/data/` (projects, tastes, timeline, stack, links, now) power the portfolio surfaces; markdown in `src/content/posts/` powers `/blog/` through an Astro content collection.
-- Post categories in active use: `leetcode`, `dev-log`, `TIL`, `brain-dumps`, `thoughts`. LeetCode solutions were deliberately moved out of the blog stream to `/archive` (with `/blog/leetcode` redirected) so the solved-problem volume does not drown the writing.
-- Notes carry garden metadata: `stage` (`seedling` → `growing` → `evergreen`) and an optional `updated` date. The `/thinking` stage filter only appears once notes actually differ in stage.
-- Publishing rituals are shell scripts at the repo root: `newpost.sh`, `new_leetcode.sh`, `upload.sh`, `encode-demo.sh`.
-- Routes: `/`, `/about`, `/projects`, `/thinking`, `/archive`, `/blog/`.
+- Content lives in two systems that coexist by design: TypeScript data objects in `src/data/` (projects, tastes, timeline, stack, links) power the portfolio surfaces; markdown in `src/content/posts/` powers `/blog/` through an Astro content collection.
+- Post categories: `dev-log`, `TIL`, `brain-dumps`, `thoughts`. They share one list at `/blog`. Short notes and long pieces are not separated.
+- Posts can come from the `blog/` folder of the Obsidian vault (marked `from: obsidian`). Those files are overwritten on each sync, so edit them in Obsidian.
+- Publishing rituals are shell scripts at the repo root: `newpost.sh`, `upload.sh`.
+- Routes: `/`, `/about`, `/projects`, `/games`, `/blog/`.
 - Deploy target is Cloudflare Pages from `dist/`; `dist/` is build output and is never edited by hand.
 
 ## Capabilities and Constraints
@@ -44,7 +44,6 @@ Neighboring student portfolios can copy the sections. They cannot truthfully cop
 - Markdown pipeline: `remark-math` + `rehype-katex`, `remark-toc`, `remark-collapse`, `remark-wiki-link` (Obsidian `|` alias divider; unresolved targets get `.internal.new` so broken links can be styled).
 - Astro v6's glob loader includes file extensions in IDs, so `src/utils/posts.ts` centralizes slug extraction and date sorting.
 - `npm run test` is `src/scripts/check-data.ts` — a regex data-integrity check, not a unit-test runner. Every `src/data/` item needs a stable unique `id`. Vitest is installed but wired to nothing; there is no linter.
-- Project media is one of: a video, an image, or a hand-built CSS-animated demo component in `src/components/demos/` keyed off the project `id`.
 - Coding conventions per the owner: spaces for indentation, snake_case in data files.
 - **Current implementation facts, not pinned as permanent** (the owner did not commit to preserving these, so treat a change as a decision to raise, not a violation): the site ships light and dark themes, switched by a `data-theme` attribute on `<html>` and implemented by redefining the colour tokens rather than by `dark:` variants; the palette is a cool blueprint grey-blue with a single teal accent; type is IBM Plex as one superfamily across serif, sans and mono; Shiki runs one dark theme (`night-owl`), so code blocks stay dark in both themes; no client-side framework or JS-heavy dependency is present; new surfaces read from `src/data/` and the posts collection rather than hardcoding copy.
 - **Retired, do not restore by default:** the earlier warm cream/terracotta, light-mode-only palette. It was deliberately replaced. Treat it as prior state, not as the incumbent to preserve or to react against.
@@ -60,8 +59,8 @@ Neighboring student portfolios can copy the sections. They cannot truthfully cop
 ## Evidence on Hand
 
 - `public/resumes/Hyoseo_Lee_CV_2026-12-30.pdf` — the real CV.
-- ~200 markdown posts under `src/content/posts/`, the large majority LeetCode solutions; the writing categories are smaller and are the ones that carry voice.
-- Real projects with real repos in `src/data/projects.ts`, including hand-authored CSS demos. The WaterlooWorks Extension's backend is shut down — its status is recorded honestly in the data and must stay that way.
+- A small set of markdown posts under `src/content/posts/`, in Hyoseo's own words. Never summarize, rewrite or polish them.
+- Real projects with real repos in `src/data/projects.ts`. The WaterlooWorks Extension's backend is shut down — its status is recorded honestly in the data and must stay that way.
 - Timeline in `src/data/timeline.ts` is factual: born and raised in Anyang, Korea → American School of Warsaw (IB) → Waterloo Honours Mathematics → Republic of Korea Army → Waterloo Honours Computer Science → co-op at Statistics Canada, Ottawa (Fall 2026) → back at Waterloo for 2B (Winter 2027).
 - Certifications: Microsoft AZ-900, AI-900; UW "WE Accelerate: Azure and AI," Spring 2024.
 - Social/contact links in `src/data/links.ts`: GitHub, Instagram, LinkedIn, email, Ko-fi, CV.
@@ -71,7 +70,7 @@ Neighboring student portfolios can copy the sections. They cannot truthfully cop
 
 1. **One mind, not three products.** Portfolio, log, and garden must keep pointing at each other; anything that isolates a section works against the site's only real claim.
 2. **Memorable over optimized.** When a choice trades a conversion-shaped gain against the site's own character, character wins — that is what success was defined as.
-3. **Honest state.** Archived projects say archived, dead backends say dead, seedling notes say seedling. Maturity is shown, never implied upward.
+3. **Honest state.** Archived projects say archived, dead backends say dead. Maturity is shown, never implied upward.
 4. **Low friction to publish.** The data-file and script-driven workflow exists so writing is cheap. A change that makes adding a post or a project harder is a cost that must be paid for.
 5. **Serve every audience's first thirty seconds.** A reader finds the writing, a recruiter finds the work and the CV, a project visitor finds the code — none of them has to dig.
 

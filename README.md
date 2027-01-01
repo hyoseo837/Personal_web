@@ -35,7 +35,7 @@ All commands are run from the project root:
 
 ## 📝 Updating Content
 
-Most content is data-driven. To update projects, thoughts, or tastes:
+Most content is data-driven. To update projects, or tastes:
 1. Navigate to `src/data/`.
 2. Edit the corresponding TypeScript file.
 3. Run `npm run test` to ensure IDs are unique within each collection.

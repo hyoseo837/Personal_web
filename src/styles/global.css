@@ -18,17 +18,17 @@
   --font-sans: "Iosevka", ui-monospace, monospace;
   --font-mono: "Iosevka", ui-monospace, monospace;
 
-  /* ---- The page: white, ink, greys, and one green for today. ----
+  /* ---- The page: warm cream, ink, greys, and one green for today. ----
      Green is the only colour on the site. It marks today's date on the
      board, links on hover, focus and selection — nothing else. */
-  --color-ground: #ffffff;
-  --color-plate: #f5f5f4;
+  --color-ground: #f7f3ec;
+  --color-plate: #ede7dc;
   --color-ink: #161616;
-  --color-ink-muted: #4d4d4d;
-  --color-ink-dim: #707070;
-  --color-rule: #e6e6e4;
-  --color-rule-strong: #c4c4c1;
-  --color-mark: #1a7f5a;
+  --color-ink-muted: #4d4943;
+  --color-ink-dim: #696359;
+  --color-rule: #e5ddd0;
+  --color-rule-strong: #c5baa9;
+  --color-mark: #17734f;
   --color-mark-deep: #136347;
   --color-mark-soft: #dcefe6;
 

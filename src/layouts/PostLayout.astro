@@ -17,13 +17,12 @@ if (!frontmatter) {
 
 // The summary still feeds the page's meta description; it is not shown.
 const { title, date, category, tags = [], summary } = frontmatter;
-const back = category === 'leetcode' ? { href: '/archive', label: 'archive' } : { href: '/blog', label: 'writing' };
 ---
 
 <BaseLayout title={title} description={summary}>
 	<article class="plate-col pb-16 pt-10 md:pt-14">
 		<header class="mb-10 max-w-[44rem] md:mb-14">
-			<p class="apparatus mb-6"><a href={back.href} class="link text-ink-dim">← {back.label}</a></p>
+			<p class="apparatus mb-6"><a href="/blog" class="link text-ink-dim">← writing</a></p>
 			<h1 class="text-[2rem] font-semibold leading-[1.12] tracking-[-0.03em] text-ink [text-wrap:balance] md:text-[2.75rem]">
 				{title}
 			</h1>

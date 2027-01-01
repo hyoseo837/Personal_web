@@ -4,18 +4,12 @@ export interface Project {
   title: string;
   stack: string;
   description: string;
-  /** Unused since the redesign; read only by the parked ProjectMedia component. */
-  icon?: any;
   github?: string;
   github_backend?: string;
   link?: string;
   video?: string;
   status?: "archived";
   duration?: string;
-  media?:
-    | { type: 'video'; src: string; poster?: string }
-    | { type: 'image'; src: string }
-    | { type: 'demo' }; // CSS-animated demo component, keyed off the project id
 }
 
 export const projects: Project[] = [
@@ -29,7 +23,6 @@ export const projects: Project[] = [
   //   link: "optional project link",
   //   video: "optional walkthrough video link",
   //   status: "archived",  // omit while the project is still standing
-  //   icon: IconComponent,
   //   duration: "optional project duration",
   // },
   {
@@ -60,7 +53,6 @@ export const projects: Project[] = [
     link: "https://hn.hyoseo.dev",
     status: "archived",
     duration: "2026.09 - 2026.11",
-    media: { type: 'demo' },
   },
   {
     id: "ww-extension",
@@ -72,7 +64,6 @@ export const projects: Project[] = [
     video: "https://www.youtube.com/watch?v=oh_4EEv-ILs",
     status: "archived",
     duration: "2026.05 - 2026.07",
-    media: { type: 'demo' },
   },
   {
     id: "macro-dashboard",
@@ -82,7 +73,6 @@ export const projects: Project[] = [
       "A highly customizable finance dashboard that helps users build the habit of 'looking around' — showing asset prices and news on a single screen. Async SQLAlchemy over PostgreSQL with Alembic migrations, APScheduler jobs pulling quotes and feedparser news on a timer, and a React 19 front end where every widget drags into the layout you want. Ships as a production docker-compose.",
     github: "https://github.com/hyoseo837/macro_dashboard",
     duration: "2026.04 - 2026.05",
-    media: { type: 'demo' },
   },
   {
     id: "empkl-project",
@@ -92,7 +82,6 @@ export const projects: Project[] = [
       "A web application that provides English learning materials for Korean speakers. Utilizes Gemini API for content generation and features a modern frontend built with React and Tailwind CSS.",
     github: "https://github.com/hyoseo837/empkl",
     duration: "2026.03 - 2026.03",
-    media: { type: 'demo' },
   },
   {
     id: "personal-website-renewal",
@@ -103,7 +92,6 @@ export const projects: Project[] = [
     github: "https://github.com/hyoseo837/Personal_web",
     link: "https://hyoseo.dev",
     duration: "2026.03 - 2026.03",
-    media: { type: 'demo' },
   },
   {
     id: "project-dchup",
@@ -115,7 +103,6 @@ export const projects: Project[] = [
     github_backend: "https://github.com/hyoseo837/dchup2_Backend",
     status: "archived",
     duration: "2024.03 - 2024.07",
-    media: { type: 'demo' },
   },
   {
     id: "project-wildfire",
@@ -125,7 +112,6 @@ export const projects: Project[] = [
       "Analyzed 22,000 wildfire records in Alberta. Built an AI model to predict wildfire sizes and understand their impact on indigenous civilizations. Won the MEF Award.",
     github: "https://github.com/hyowon2jjang/CxC-hackathon",
     duration: "2024.02 - 2024.03",
-    media: { type: 'demo' },
   },
   {
     id: "project-orbt",
@@ -135,7 +121,6 @@ export const projects: Project[] = [
       "A minimalist mini-game built as a Chrome Extension. Focused on smooth animations and simple, addictive mechanics.",
     link: "https://chrome.google.com/webstore/detail/keep-orbt/fnojejaphahikdnanchmnccmilgnffmf?hl=en",
     duration: "2022.02 - 2023.05",
-    media: { type: 'demo' },
   },
   {
     id: "project-rubiks",
@@ -145,7 +130,6 @@ export const projects: Project[] = [
       "IB Computer Science IA project. A solver that visualizes the solution process for a Rubik's cube with a custom UI.",
     github: "https://github.com/hyoseo837/Rubik-Cube-Helper",
     duration: "2022.07 - 2023.05",
-    media: { type: 'demo' },
   },
   {
     id: "project-solitaire",
@@ -156,7 +140,6 @@ export const projects: Project[] = [
     github: "https://github.com/hyoseo837/ddanzt",
     link: "/games/solitaire",
     duration: "2023.10 - 2024.01",
-    media: { type: 'demo' },
   },
   {
     id: "project-fractal",
@@ -167,7 +150,6 @@ export const projects: Project[] = [
     github:
       "https://github.com/hyoseo837/Learning-Cpp/blob/master/Gravitation/NewtonFractal.cpp",
     duration: "high school - 2023.05",
-    media: { type: 'demo' },
   },
   {
     id: "project-gravitation",
@@ -178,7 +160,6 @@ export const projects: Project[] = [
     github:
       "https://github.com/hyoseo837/Learning-Cpp/blob/master/Gravitation/Gravitation.cpp",
     duration: "high school - 2023.05",
-    media: { type: 'demo' },
   },
   {
     id: "project-infection",
@@ -188,6 +169,5 @@ export const projects: Project[] = [
       "MYP Personal Project. A simulator that visualizes disease spread based on simple contact rules.",
     github: "https://github.com/hyoseo837/infection_simulation",
     duration: "high school - 2023.05",
-    media: { type: 'demo' },
   },
 ];
